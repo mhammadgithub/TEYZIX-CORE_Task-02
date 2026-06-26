@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse — Ship with rhythm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ======================= NAV ======================= -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 26 26" fill="none"><path d="M2 13h5l3-9 5 18 3-9h6" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Pulse
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#product" onclick="closeNav()">Product</a></li>
+      <li><a href="#features" onclick="closeNav()">Features</a></li>
+      <li><a href="#pricing" onclick="closeNav()">Pricing</a></li>
+      <li><a href="#faq" onclick="closeNav()">FAQ</a></li>
+      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+        <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v1M12 20v1M4.2 4.2l.7.7M19.1 19.1l.7.7M3 12h1M20 12h1M4.2 19.8l.7-.7M19.1 4.9l.7-.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="btn btn-ghost btn-sm nav-cta-text" onclick="goTo('dashboard')">View demo</button>
+      <button class="btn btn-primary btn-sm" onclick="goTo('onboarding')">Get started</button>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<!-- ======================= LANDING VIEW ======================= -->
+<div class="view active" id="view-landing">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <span class="eyebrow">Engineering analytics</span>
+        <h1>See your team's<br><em>shipping rhythm.</em></h1>
+        <p>Pulse turns deploys, reviews and incidents into one live signal — so engineering leaders know the team's true cadence, not just its calendar.</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" onclick="goTo('onboarding')">Start free trial</button>
+          <button class="btn btn-ghost" onclick="goTo('dashboard')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7-11-7z" fill="currentColor"/></svg>
+            Watch the dashboard
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">4.2×</div><div class="label">Faster lead time</div></div>
+          <div class="hero-stat"><div class="num">1,900+</div><div class="label">Teams onboard</div></div>
+          <div class="hero-stat"><div class="num">99.97%</div><div class="label">Uptime</div></div>
+        </div>
+      </div>
+      <div class="pulse-panel" aria-hidden="true">
+        <div class="pulse-panel-head">
+          <span class="eyebrow" style="color:#8891A3">Live signal</span>
+          <span class="dot-row"><span></span><span></span><span></span></span>
+        </div>
+        <svg class="pulse-svg" viewBox="0 0 400 170" preserveAspectRatio="none">
+          <path class="pulse-line" id="pulsePath" d="M0,90 L40,90 L55,40 L70,140 L90,90 L400,90"/>
+        </svg>
+        <div class="pulse-metrics">
+          <div class="pulse-metric"><div class="review-value">38</div><div class="stat-label">Deploys / wk</div></div>
+          <div class="pulse-metric"><div class="review-value">2.1h</div><div class="stat-label">Lead time</div></div>
+          <div class="pulse-metric"><div class="review-value">0.6%</div><div class="stat-label">Change fail</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="product">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Product overview</span>
+        <h2>One loop: plan, ship, learn.</h2>
+        <p>Pulse connects to the tools you already use and turns raw events into a single readable rhythm for the whole team.</p>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-card">
+          <span class="overview-index">Plan</span>
+          <h3>Capacity that reflects reality</h3>
+          <p>Sprint plans recalibrate automatically against actual throughput, not optimistic estimates.</p>
+        </div>
+        <div class="overview-card">
+          <span class="overview-index">Ship</span>
+          <h3>Every deploy, one timeline</h3>
+          <p>Pulls from your CI/CD, code host and incident tool into a single chronological feed.</p>
+        </div>
+        <div class="overview-card">
+          <span class="overview-index">Learn</span>
+          <h3>Retros backed by data</h3>
+          <p>Auto-generated weekly digests highlight what actually slowed the team down.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section-alt" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>Built for engineering leaders</h2>
+        <p>Everything you need to understand velocity without micromanaging it.</p>
+      </div>
+      <div class="features-grid" id="featuresGrid"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="customers">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Customers</span>
+        <h2>Trusted by teams who ship daily</h2>
+      </div>
+      <div class="testi-wrap" id="testiWrap"></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section-alt" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Plans that scale with your team</h2>
+        <p>Every plan includes unlimited integrations and a 14-day free trial.</p>
+      </div>
+      <div class="pricing-toggle">
+        <span class="mono" style="font-size:13.5px">Monthly</span>
+        <button class="switch" id="billingSwitch" aria-pressed="false" aria-label="Toggle yearly billing"></button>
+        <span class="mono" style="font-size:13.5px">Yearly</span>
+        <span class="save-badge">Save 20%</span>
+      </div>
+      <div class="pricing-grid" id="pricingGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section-alt" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow">Contact</span>
+        <h2>Talk to the team</h2>
+        <p>Questions about rollout, security or pricing for a larger org? We'll get back within one business day.</p>
+        <div class="contact-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3V5z" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>mhammad9177@gmail.com</span>
+        </div>
+        <div class="contact-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>+92 313 1720042</span>
+        </div>
+        <div class="contact-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>AL Faisal Town,Lahore,Pakistan</span>
+        </div>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" required>
+            <div class="field-error">Enter your name.</div>
+          </div>
+          <div class="field">
+            <label for="contact-email">Work email</label>
+            <input id="contact-email" name="email" type="email" required>
+            <div class="field-error">Enter a valid email address.</div>
+          </div>
+          <div class="field full">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" required></textarea>
+            <div class="field-error">Tell us a bit about your team.</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+        <p id="contactSuccess" role="status" style="display:none;color:var(--signal-dim);font-size:14px;margin-top:14px;text-align:center;">Message sent — we'll reply within one business day.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color:#fff;margin-bottom:14px;">
+            <svg class="logo-mark" viewBox="0 0 26 26" fill="none"><path d="M2 13h5l3-9 5 18 3-9h6" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Pulse
+          </div>
+          <p style="font-size:13.5px;max-width:240px;">Shipping rhythm, made visible. Built for teams who'd rather measure than guess.</p>
+        </div>
+        <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="javascript:void(0)" onclick="goTo('dashboard')">Dashboard</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="#contact">Contact</a></li><li><a href="#faq">FAQ</a></li><li><a href="javascript:void(0)">Careers</a></li></ul></div>
+        <div><h4>Legal</h4><ul><li><a href="javascript:void(0)">Privacy</a></li><li><a href="javascript:void(0)">Terms</a></li><li><a href="javascript:void(0)">Security</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pulse Analytics, Inc.</span>
+        <span>Made for engineering teams who ship.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================= ONBOARDING VIEW ======================= -->
+<div class="view" id="view-onboarding">
+  <div class="onboard-shell">
+    <div class="container onboard-top">
+      <div class="logo">
+        <svg class="logo-mark" viewBox="0 0 26 26" fill="none"><path d="M2 13h5l3-9 5 18 3-9h6" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Pulse
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="goTo('landing')">Exit setup</button>
+    </div>
+
+    <div class="onboard-wrap">
+      <div class="progress-track" id="progressTrack"></div>
+
+      <!-- step 1 -->
+      <div class="onboard-step" data-step="1">
+        <div class="onboard-card">
+          <h2>Create your account</h2>
+          <p class="sub">This is what your team will see when they sign in.</p>
+          <div class="form-grid">
+            <div class="field"><label for="onboarding-full-name">Full name</label><input id="onboarding-full-name" required><div class="field-error">Enter your full name.</div></div>
+            <div class="field"><label for="onboarding-email">Work email</label><input id="onboarding-email" type="email" required><div class="field-error">Enter a valid work email.</div></div>
+            <div class="field full"><label for="onboarding-password">Password</label><input id="onboarding-password" type="password" required><div class="field-error">Use at least 8 characters.</div></div>
+          </div>
+          <div class="onboard-actions">
+            <span></span>
+            <button class="btn btn-primary" onclick="validateStep(1) && nextStep()">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- step 2 -->
+      <div class="onboard-step" data-step="2" style="display:none;">
+        <div class="onboard-card">
+          <h2>Tell us about your team</h2>
+          <p class="sub">Helps us tailor the dashboard to your scale.</p>
+          <div class="form-grid">
+            <div class="field full"><label for="onboarding-company-name">Company name</label><input id="onboarding-company-name" required><div class="field-error">Enter your company name.</div></div>
+            <div class="field">
+              <label for="onboarding-team-size">Team size</label>
+              <select id="onboarding-team-size" required>
+                <option value="">Select size</option>
+                <option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option>
+              </select>
+              <div class="field-error">Select a team size.</div>
+            </div>
+            <div class="field">
+              <label for="onboarding-role">Your role</label>
+              <select id="onboarding-role" required>
+                <option value="">Select role</option>
+                <option>Engineering Manager</option><option>CTO / VP Eng</option><option>Software Engineer</option><option>Product Manager</option>
+              </select>
+              <div class="field-error">Select your role.</div>
+            </div>
+          </div>
+          <div class="onboard-actions">
+            <button class="btn btn-ghost" onclick="prevStep()">Back</button>
+            <button class="btn btn-primary" onclick="validateStep(2) && nextStep()">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- step 3 -->
+      <div class="onboard-step" data-step="3" style="display:none;">
+        <div class="onboard-card">
+          <h2>What matters most to you?</h2>
+          <p class="sub">Pick at least one. We'll surface this first on your dashboard.</p>
+          <div class="choice-grid" id="goalChoices">
+            <label class="choice"><input type="checkbox" value="lead-time"> Reduce lead time</label>
+            <label class="choice"><input type="checkbox" value="visibility"> Improve visibility for leadership</label>
+            <label class="choice"><input type="checkbox" value="incidents"> Lower incident rate</label>
+            <label class="choice"><input type="checkbox" value="retros"> Run sharper retros</label>
+          </div>
+          <div class="field-error" id="goalError" style="margin-top:4px;">Select at least one goal.</div>
+          <div class="onboard-actions">
+            <button class="btn btn-ghost" onclick="prevStep()">Back</button>
+            <button class="btn btn-primary" onclick="validateStep(3) && nextStep()">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- step 4 -->
+      <div class="onboard-step" data-step="4" style="display:none;">
+        <div class="onboard-card">
+          <h2>Review &amp; confirm</h2>
+          <p class="sub">Make sure everything looks right before we set up your workspace.</p>
+          <div id="reviewBlock"></div>
+          <div class="onboard-actions">
+            <button class="btn btn-ghost" onclick="prevStep()">Back</button>
+            <button class="btn btn-primary" onclick="finishOnboarding()">Create workspace</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- step 5: success -->
+      <div class="onboard-step" data-step="5" style="display:none;">
+        <div class="onboard-card success-wrap">
+          <div class="success-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>Workspace ready</h2>
+          <p>We've set up Pulse for <strong id="successCompany">your team</strong>. Connect your first integration from the dashboard to start seeing live data.</p>
+          <button class="btn btn-primary" onclick="goTo('dashboard')">Go to dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= DASHBOARD VIEW ======================= -->
+<div class="view" id="view-dashboard">
+  <div class="dash-shell">
+    <aside class="dash-sidebar">
+      <div class="logo">
+        <svg class="logo-mark" viewBox="0 0 26 26" fill="none"><path d="M2 13h5l3-9 5 18 3-9h6" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Pulse
+      </div>
+      <ul class="dash-nav" id="dashNav">
+        <li><button class="active" data-tab="Overview">📊&nbsp; Overview</button></li>
+        <li><button data-tab="Deployments">🚀&nbsp; Deployments</button></li>
+        <li><button data-tab="Team">👥&nbsp; Team</button></li>
+        <li><button data-tab="Settings">⚙️&nbsp; Settings</button></li>
+      </ul>
+      <div class="dash-sidebar-foot">
+        <button class="btn btn-ghost btn-sm btn-block" onclick="goTo('landing')">Exit demo</button>
+      </div>
+    </aside>
+    <div class="dash-main">
+      <div class="dash-top">
+        <h1 id="dashTitle">Overview</h1>
+        <div class="dash-profile">
+          <div class="avatar">MH</div>
+          <span class="mono" style="font-size:13px;">Muhammad Hammad.</span>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="dash-grid-2">
+          <div class="panel">
+            <h3>Deploys per day — last 7 days</h3>
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+          <div class="panel">
+            <h3>Profile</h3>
+            <div class="profile-card">
+              <div class="avatar-lg">MH</div>
+              <div class="profile-meta">
+                <div class="name">Muhammad Hammad</div>
+                <div class="role">Engineering Manager · Pulse Analytics</div>
+              </div>
+            </div>
+            <div class="profile-stats">
+              <div><div class="stat-number">12</div><div class="stat-label">Repos</div></div>
+              <div><div class="stat-number">38</div><div class="stat-label">Engineers</div></div>
+              <div><div class="stat-number">4</div><div class="stat-label">Integrations</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:18px;">
+          <h3>Recent activity</h3>
+          <ul class="activity-list" id="activityList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
